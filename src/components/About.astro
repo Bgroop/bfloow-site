@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import womanMic from '@assets/about/mujer_microfono.webp';
+---
+
+<section
+  id="nosotros"
+  aria-labelledby="about-title"
+  class="relative overflow-hidden py-16 md:py-28"
+>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_85%_15%,rgba(124,77,242,0.06),transparent_60%),radial-gradient(50%_50%_at_10%_90%,rgba(110,199,176,0.10),transparent_60%)]"
+  ></span>
+
+  <div class="container-page relative">
+    <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-10 lg:gap-16">
+      <div class="reveal md:col-span-5 lg:col-span-5">
+        <div class="relative mx-auto aspect-4/5 w-full max-w-md md:ml-auto md:mr-0 md:max-w-none lg:max-w-120">
+          <span
+            aria-hidden="true"
+            class="absolute -bottom-5 -right-5 z-0 h-[92%] w-[92%] bg-[#00E7C7] md:bottom-4 md:-right-6"
+          ></span>
+
+          <Image
+            src={womanMic}
+            alt="Mujer con audífonos amarillos bailando con energía y alegría"
+            widths={[460, 600, 800, 1040]}
+            sizes="(min-width: 1024px) 480px, (min-width: 768px) 420px, 90vw"
+            format="webp"
+            quality={88}
+            loading="lazy"
+            decoding="async"
+            class="relative z-10 h-full w-full object-cover object-center shadow-[0_30px_60px_-25px_rgba(26,21,48,0.45)] ring-1 ring-black/5"
+          />
+
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 z-20 bg-linear-to-t from-ink/15 via-transparent to-transparent"
+          ></span>
+
+          <div class="absolute -bottom-6 right-4 z-30 hidden items-center gap-3 rounded-xl bg-white/95 px-4 py-3 shadow-[0_18px_40px_-20px_rgba(26,21,48,0.35)] ring-1 ring-black/5 backdrop-blur md:flex">
+            <span
+              class="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-600"
+              aria-hidden="true"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-5 w-5"
+              >
+                <path d="M3 17l6-6 4 4 8-8"></path>
+                <path d="M14 7h7v7"></path>
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <p class="font-display text-base font-extrabold text-ink">+20 años</p>
+              <p class="text-xs text-ink-muted">impulsando marcas de salud</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal md:col-span-7 lg:col-span-7" data-delay="1">
+        <p class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
+          <span aria-hidden="true" class="h-px w-8 bg-brand-500"></span>
+          Sobre Bfloow
+        </p>
+
+        <h2
+          id="about-title"
+          class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink md:text-4xl md:leading-[1.05] lg:text-5xl xl:text-6xl"
+        >
+          Hacemos <span class="mark-fluir">fluir</span>
+          <br class="hidden md:block" />
+          la salud de las marcas
+        </h2>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-muted text-pretty md:text-lg">
+          Agencia de marketing experta en salud que integra el
+          <strong class="font-semibold text-ink">análisis</strong>, la
+          <strong class="font-semibold text-ink">estrategia</strong> y la
+          <strong class="font-semibold text-ink">creatividad</strong>, con foco permanente en los
+          resultados.
+        </p>
+
+        <p class="mt-8 font-display text-xl font-bold italic text-brand-600 md:text-xl lg:text-3xl">
+          Come flow with us.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#servicios"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-500/30"
+          >
+            Ver servicios
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a
+            href="#contacto"
+            class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-brand-500 hover:text-brand-700"
+          >
+            Contáctanos
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

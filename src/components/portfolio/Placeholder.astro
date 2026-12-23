@@ -1,0 +1,101 @@
+---
+interface Props {
+  label?: string;
+  aspect?: string;
+  alt?: string;
+  variant?: 'image' | 'video';
+  class?: string;
+}
+
+const {
+  label = 'Placeholder',
+  aspect = '4 / 3',
+  alt,
+  variant = 'image',
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  class:list={['ph', className]}
+  style={`aspect-ratio:${aspect}`}
+  role="img"
+  aria-label={alt ?? label}
+>
+  <span class="ph-tag">{label}</span>
+  {variant === 'video' && (
+    <span class="ph-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </span>
+  )}
+</div>
+
+<style>
+  .ph {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1rem;
+    background:
+      radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+      linear-gradient(
+        135deg,
+        var(--color-brand-500),
+        var(--color-brand-700) 55%,
+        var(--color-brand-900)
+      );
+    color: white;
+    isolation: isolate;
+  }
+
+  .ph::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .ph-tag {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    color: rgba(255, 255, 255, 0.92);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(6px);
+    max-width: calc(100% - 1.5rem);
+    width: max-content;
+  }
+
+  .ph-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+  }
+</style>

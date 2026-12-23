@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Hero from '@components/Hero.astro';
+import About from '@components/About.astro';
+import Services from '@components/Services.astro';
+import Clients from '@components/Clients.astro';
+import Lifecycle from '@components/Lifecycle.astro';
+import Work from '@components/Work.astro';
+import Team from '@components/Team.astro';
+import Contact from '@components/Contact.astro';
+import Footer from '@components/Footer.astro';
+import { orgRef, site } from '@data/site';
+import { services } from '@data/services';
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  inLanguage: site.language,
+  description: site.description,
+  publisher: orgRef,
+};
+
+const webPageSchema = {
+  '@type': 'WebPage',
+  '@id': `${site.url}/#webpage`,
+  url: site.url,
+  name: `${site.name} — Agencia de Marketing experta en Salud`,
+  description: site.longDescription,
+  inLanguage: site.language,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: orgRef,
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    url: `${site.url}/og/og-image.jpg`,
+  },
+};
+
+const servicesSchema = {
+  '@type': 'ItemList',
+  '@id': `${site.url}/#services`,
+  name: 'Servicios de BFLOOW',
+  itemListElement: services.map((service, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Service',
+      name: service.title,
+      description: service.description,
+      provider: orgRef,
+      serviceType: service.title,
+      areaServed: { '@type': 'Country', name: 'Chile' },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Agencia de Marketing experta en Salud"
+  description={site.longDescription}
+  structuredData={[websiteSchema, webPageSchema, servicesSchema]}
+  bodyClass="theme-hero-dark theme-home"
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <Services />
+    <Clients />
+    <Lifecycle />
+    <Work />
+    <Team />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

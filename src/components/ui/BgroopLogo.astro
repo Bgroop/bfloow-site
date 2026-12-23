@@ -1,0 +1,17 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  class?: string;
+}
+const { variant = 'dark', class: className = '' } = Astro.props;
+---
+
+<img
+  src="/og/bgroop.svg"
+  alt="bgroop"
+  width="200"
+  height="64"
+  loading="lazy"
+  decoding="async"
+  class:list={['block w-auto', variant === 'light' && 'brightness-0 invert', className]}
+/>

@@ -1,0 +1,500 @@
+---
+import Logo from '@components/ui/Logo.astro';
+import { navigation, site } from '@data/site';
+
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const navHref = (href: string) => (isHome || !href.startsWith('#') ? href : `/${href}`);
+const logoHref = isHome ? '#top' : '/';
+---
+
+<header
+  id="site-header"
+  data-header
+  class="sticky top-0 z-40 w-full border-b border-transparent bg-transparent transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-smooth"
+>
+  <div class="container-page header-inner flex h-16 items-center justify-between transition-[height] duration-300 ease-smooth md:h-20">
+    <a
+      href={logoHref}
+      class="header-logo inline-flex items-center transition-transform duration-300 ease-smooth hover:scale-[1.02]"
+      aria-label="BFLOOW — Inicio"
+    >
+      <Logo class="h-4 md:h-5" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-8 text-sm font-medium text-ink-muted">
+        {navigation.map((item) => (
+          <li>
+            <a
+              href={navHref(item.href)}
+              data-nav-link={item.href}
+              class="nav-link relative inline-block py-2 transition-colors duration-200 font-semibold"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a
+      href={navHref('#contacto')}
+      class="hidden md:inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-500/30"
+    >
+      Hablemos
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+      </svg>
+    </a>
+
+    <button
+      type="button"
+      class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-black/5"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      <span class="sr-only">Abrir menú</span>
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+
+  <span
+    aria-hidden="true"
+    data-scroll-progress
+    class="pointer-events-none absolute bottom-0 left-0 block h-0.5 w-0 origin-left bg-linear-to-r from-brand-500 via-accent-pink to-accent-cyan"
+  ></span>
+
+  <div
+    id="mobile-menu"
+    class="mobile-menu md:hidden"
+    data-menu-panel
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menú de navegación"
+  >
+    <span aria-hidden="true" class="menu-glow menu-glow--pink"></span>
+    <span aria-hidden="true" class="menu-glow menu-glow--cyan"></span>
+
+    <button
+      type="button"
+      class="menu-close absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full text-white/90 ring-1 ring-white/20 transition-colors hover:bg-white/10"
+      data-menu-close
+    >
+      <span class="sr-only">Cerrar menú</span>
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+
+    <nav aria-label="Principal (móvil)" class="container-page flex h-full flex-col justify-center">
+      <ul class="flex flex-col gap-2">
+        {navigation.map((item, i) => (
+          <li class="menu-item" style={`--i:${i}`}>
+            <a
+              href={navHref(item.href)}
+              class="menu-link group flex items-baseline gap-4 py-2 text-4xl font-bold tracking-tight text-white"
+              data-menu-link
+            >
+              <span class="menu-index text-sm font-mono font-medium text-white/40">0{i + 1}</span>
+              <span class="relative">
+                {item.label}
+                <span aria-hidden="true" class="menu-underline" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="menu-item mt-10" style={`--i:${navigation.length}`}>
+        <a
+          href={navHref('#contacto')}
+          class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-base font-semibold text-brand-700 shadow-lg shadow-black/20 transition-transform duration-300 ease-bounce hover:-translate-y-0.5"
+          data-menu-link
+        >
+          Hablemos
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div
+        class="menu-item mt-12 flex items-center gap-6 text-sm text-white/50"
+        style={`--i:${navigation.length + 1}`}
+      >
+        <a
+          href={site.social.linkedin}
+          target="_blank"
+          rel="noopener"
+          class="transition-colors hover:text-white"
+        >
+          LinkedIn
+        </a>
+        <a
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener"
+          class="transition-colors hover:text-white"
+        >
+          Instagram
+        </a>
+        <a
+          href={site.social.facebook}
+          target="_blank"
+          rel="noopener"
+          class="transition-colors hover:text-white"
+        >
+          Facebook
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  [data-header].is-scrolled {
+    background-color: rgb(255 255 255 / 0.92);
+    box-shadow: 0 4px 20px -10px rgb(26 21 48 / 0.18);
+    border-bottom-color: rgb(0 0 0 / 0.08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  [data-header].is-scrolled .header-inner {
+    height: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    [data-header].is-scrolled .header-inner {
+      height: 3.5rem;
+    }
+  }
+
+  [data-header].is-scrolled .header-logo {
+    transform: scale(0.92);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: var(--color-brand-500);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 350ms var(--ease-smooth);
+    border-radius: 2px;
+  }
+
+  .nav-link:hover {
+    color: var(--color-brand-700);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link.is-active {
+    color: var(--color-brand-700);
+  }
+
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+    background-color: var(--color-brand-600);
+  }
+
+  :global(body.theme-hero-dark) [data-header]:not(.is-scrolled) :global(nav ul) {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  :global(body.theme-hero-dark) [data-header]:not(.is-scrolled) .nav-link:hover {
+    color: white;
+  }
+
+  :global(body.theme-hero-dark) [data-header]:not(.is-scrolled) .nav-link::after {
+    background-color: white;
+  }
+
+  :global(body.theme-hero-dark) [data-header]:not(.is-scrolled) :global(.header-logo img) {
+    filter: brightness(0) invert(1);
+  }
+
+  :global(body.theme-hero-dark) [data-header]:not(.is-scrolled) :global([data-menu-toggle]) {
+    color: white;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(
+      160deg,
+      var(--color-brand-900) 0%,
+      var(--color-brand-700) 55%,
+      var(--color-brand-800) 100%
+    );
+    clip-path: circle(0% at calc(100% - 2.25rem) 2.25rem);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      clip-path 0.55s var(--ease-smooth),
+      visibility 0s linear 0.55s;
+  }
+
+  .mobile-menu.is-open {
+    clip-path: circle(150% at calc(100% - 2.25rem) 2.25rem);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      clip-path 0.6s var(--ease-smooth),
+      visibility 0s linear 0s;
+  }
+
+  .menu-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .menu-glow--pink {
+    width: 18rem;
+    height: 18rem;
+    top: -4rem;
+    right: -5rem;
+    background: var(--color-accent-pink);
+    animation: float 9s var(--ease-smooth) infinite;
+  }
+  .menu-glow--cyan {
+    width: 16rem;
+    height: 16rem;
+    bottom: -4rem;
+    left: -5rem;
+    background: var(--color-accent-cyan);
+    animation: float 11s var(--ease-smooth) infinite reverse;
+  }
+
+  .menu-item {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.5s var(--ease-smooth),
+      transform 0.5s var(--ease-smooth);
+  }
+  .mobile-menu.is-open .menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 70ms + 200ms);
+  }
+
+  .menu-underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.25rem;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--color-accent-pink), var(--color-accent-cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-smooth);
+  }
+  .menu-link:hover .menu-underline,
+  .menu-link:focus-visible .menu-underline {
+    transform: scaleX(1);
+  }
+  .menu-link:hover .menu-index {
+    color: var(--color-accent-cyan);
+  }
+
+  .menu-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+    transition:
+      opacity 0.4s var(--ease-smooth),
+      transform 0.5s var(--ease-bounce);
+  }
+  .mobile-menu.is-open .menu-close {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .mobile-menu.is-open {
+      clip-path: none;
+      transition:
+        opacity 0.2s linear,
+        visibility 0s;
+    }
+    .mobile-menu {
+      opacity: 0;
+    }
+    .mobile-menu.is-open {
+      opacity: 1;
+    }
+    .menu-item,
+    .menu-close {
+      transition: none;
+      transform: none;
+      opacity: 1;
+    }
+    .menu-glow {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('[data-menu-toggle]');
+    const panel = document.querySelector('[data-menu-panel]');
+    const closeBtn = panel && panel.querySelector('[data-menu-close]');
+    if (btn && panel) {
+      let isOpen = false;
+
+      const onKeydown = (e) => {
+        if (e.key === 'Escape') close();
+      };
+
+      const open = () => {
+        if (isOpen) return;
+        isOpen = true;
+        panel.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKeydown);
+        if (closeBtn) closeBtn.focus();
+      };
+
+      const close = () => {
+        if (!isOpen) return;
+        isOpen = false;
+        panel.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKeydown);
+        btn.focus();
+      };
+
+      btn.addEventListener('click', () => (isOpen ? close() : open()));
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      panel.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', close));
+
+      window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+        if (e.matches) close();
+      });
+    }
+
+    const header = document.querySelector('[data-header]');
+    const progress = document.querySelector('[data-scroll-progress]');
+    if (header) {
+      const COMPACT_IN = 80;
+      const COMPACT_OUT = 40;
+      let raf = 0;
+      const onScroll = () => {
+        const y = window.scrollY;
+        if (y > COMPACT_IN) {
+          header.classList.add('is-scrolled');
+        } else if (y < COMPACT_OUT) {
+          header.classList.remove('is-scrolled');
+        }
+        if (progress) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
+          progress.style.width = pct + '%';
+        }
+        raf = 0;
+      };
+      const schedule = () => {
+        if (!raf) raf = requestAnimationFrame(onScroll);
+      };
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      onScroll();
+    }
+
+    const navLinks = document.querySelectorAll('[data-nav-link]');
+    const linkByHash = new Map();
+    navLinks.forEach((a) => {
+      const href = a.getAttribute('data-nav-link');
+      if (href && href.startsWith('#')) linkByHash.set(href, a);
+    });
+
+    const sections = Array.from(linkByHash.keys())
+      .map((h) => document.getElementById(h.slice(1)))
+      .filter((el) => el);
+
+    if (sections.length && 'IntersectionObserver' in window) {
+      const setActive = (hash) => {
+        navLinks.forEach((a) => a.classList.remove('is-active'));
+        const active = linkByHash.get(hash);
+        if (active) active.classList.add('is-active');
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]) setActive('#' + visible[0].target.id);
+        },
+        {
+          rootMargin: '-30% 0px -60% 0px',
+          threshold: 0,
+        },
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+  })();
+</script>

@@ -1,0 +1,118 @@
+---
+import { orgRef, site } from '@data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og/og-image.jpg',
+  imageAlt = `${site.name} — Agencia de marketing experta en salud`,
+  canonical,
+  noindex = false,
+  type = 'website',
+  structuredData,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title} · ${site.name}`
+  : `${site.name} — Agencia de Marketing experta en Salud`;
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site ?? site.url).toString();
+const socialImage = new URL(image, Astro.site ?? site.url).toString();
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  ...orgRef,
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${site.url}/logo.svg`,
+    width: 220,
+    height: 56,
+  },
+  email: site.email,
+  description: site.longDescription,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Santiago',
+    addressCountry: 'CL',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Chile' },
+    { '@type': 'Place', name: 'Latinoamérica' },
+  ],
+  knowsAbout: site.keywords,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.email,
+    availableLanguage: ['Spanish'],
+    areaServed: 'CL',
+  },
+  sameAs: [site.social.linkedin, site.social.instagram, site.social.facebook],
+};
+
+const extra = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+const jsonLd = { '@context': 'https://schema.org', '@graph': [organizationLd, ...extra] };
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={site.keywords.join(', ')} />
+<meta name="author" content={site.name} />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#7c4df2" />
+<meta name="color-scheme" content="light" />
+<meta name="format-detection" content="telephone=no" />
+
+<link rel="canonical" href={canonicalURL} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+)}
+
+<meta property="og:locale" content={site.locale} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:secure_url" content={socialImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

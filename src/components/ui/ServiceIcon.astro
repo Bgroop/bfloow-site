@@ -1,0 +1,80 @@
+---
+import type { ServiceIconKey } from '@data/services';
+import strategy from '@assets/icons/Strategy.svg?raw';
+import content from '@assets/icons/Content.svg?raw';
+import growth from '@assets/icons/Growth.svg?raw';
+import seo from '@assets/icons/Seo.svg?raw';
+import social from '@assets/icons/Social_Media.svg?raw';
+import creativity from '@assets/icons/creativity.svg?raw';
+import { Image } from 'astro:assets';
+import crm from '@assets/icons/icono-gestion.png';
+import audiovisual from '@assets/icons/icono-audiovisual.png';
+import email from '@assets/icons/email.png';
+
+interface Props {
+  name: ServiceIconKey;
+  class?: string;
+}
+
+const { name, class: className = 'h-10 w-10' } = Astro.props;
+
+function normalize(svg: string): string {
+  const vb = svg.match(/viewBox\s*=\s*"([^"]+)"/i);
+  let next = svg;
+  if (vb) {
+    const [x, y, w, h] = vb[1]
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number);
+    if ([x, y, w, h].every((n) => Number.isFinite(n))) {
+      const size = Math.max(w, h);
+      const nx = x - (size - w) / 2;
+      const ny = y - (size - h) / 2;
+      next = next.replace(/viewBox\s*=\s*"[^"]+"/i, `viewBox="${nx} ${ny} ${size} ${size}"`);
+    }
+  }
+  next = next.replace(/\s(width|height)\s*=\s*"[^"]*"/gi, '');
+  if (/preserveAspectRatio\s*=/.test(next)) {
+    next = next.replace(
+      /preserveAspectRatio\s*=\s*"[^"]*"/i,
+      'preserveAspectRatio="xMidYMid meet"',
+    );
+  } else {
+    next = next.replace(/<svg\b/i, '<svg preserveAspectRatio="xMidYMid meet"');
+  }
+  return next;
+}
+
+const svgIcons: Partial<Record<ServiceIconKey, string>> = {
+  strategy: normalize(strategy),
+  content: normalize(content),
+  growth: normalize(growth),
+  seo: normalize(seo),
+  social: normalize(social),
+  creativity: normalize(creativity),
+};
+
+const pngIcons: Partial<Record<ServiceIconKey, ImageMetadata>> = { crm, audiovisual, email };
+const png = pngIcons[name];
+---
+
+<span
+  class:list={['service-icon inline-flex shrink-0 items-center justify-center', className]}
+  aria-hidden="true"
+>
+  {png ? (
+    <Image src={png} alt="" loading="lazy" densities={[1, 2]} />
+  ) : (
+    <Fragment set:html={svgIcons[name]} />
+  )}
+</span>
+
+<style>
+  .service-icon :global(svg),
+  .service-icon :global(img) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+</style>

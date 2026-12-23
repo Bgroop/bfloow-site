@@ -1,0 +1,104 @@
+---
+import type { ImageRef } from '@data/portfolio';
+import Picture from './Picture.astro';
+
+type SpanSize = 'sm' | 'lg' | 'wide';
+type SpanItem = ImageRef & { size?: SpanSize; aspectCss?: string };
+
+interface Props {
+  items: SpanItem[];
+  variant?: 'image' | 'video';
+  fit?: 'cover' | 'contain';
+  equalHeight?: boolean;
+  widthClass?: string;
+}
+
+const {
+  items,
+  variant = 'image',
+  fit = 'cover',
+  equalHeight = false,
+  widthClass = '',
+} = Astro.props;
+
+const sizeAspect: Record<SpanSize, string> = {
+  sm: '1 / 1',
+  lg: '4 / 3',
+  wide: '21 / 9',
+};
+---
+
+<section
+  class:list={[
+    'reveal container-page span-gallery',
+    equalHeight ? 'is-equal' : 'is-span',
+    widthClass,
+  ]}
+  aria-label={variant === 'video' ? 'Cápsulas audiovisuales' : 'Galería del proyecto'}
+>
+  {items.map((it) => {
+    const size = it.size ?? 'sm';
+    return (
+      <div class:list={['span-item', `is-${size}`]}>
+        <Picture
+          src={it.src}
+          alt={it.alt}
+          label={it.placeholderLabel}
+          videoSrc={it.videoSrc}
+          still={it.still}
+          aspect={it.aspectCss ?? sizeAspect[size]}
+          fit={fit}
+          variant={variant}
+          class={equalHeight ? 'span-pic' : ''}
+        />
+      </div>
+    );
+  })}
+</section>
+
+<style>
+  .span-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .span-item {
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .span-gallery {
+      --gap: 1.5rem;
+      flex-direction: row;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      justify-content: center;
+      align-items: center;
+      gap: var(--gap);
+    }
+
+    .is-span .is-sm {
+      width: calc((100% - 5 * var(--gap)) * 2 / 6 + var(--gap));
+    }
+
+    .is-span .is-lg {
+      width: calc((100% - 5 * var(--gap)) * 3 / 6 + 2 * var(--gap));
+    }
+
+    .is-span .is-wide {
+      width: 100%;
+    }
+
+    .is-equal .span-item {
+      height: clamp(360px, 58vh, 560px);
+      width: auto;
+    }
+
+    .is-equal .span-item :global(.span-pic) {
+      height: 100%;
+      width: auto;
+    }
+  }
+</style>

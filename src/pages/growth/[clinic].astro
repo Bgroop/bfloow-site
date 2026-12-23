@@ -1,0 +1,15 @@
+---
+import cat from '../../dashboards/cat.html?raw';
+import cav from '../../dashboards/cav.html?raw';
+
+export function getStaticPaths() {
+  return [
+    { params: { clinic: 'cat' }, props: { html: cat } },
+    { params: { clinic: 'cav' }, props: { html: cav } },
+  ];
+}
+
+return new Response(Astro.props.html, {
+  headers: { 'Content-Type': 'text/html; charset=utf-8' },
+});
+---

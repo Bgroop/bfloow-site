@@ -1,0 +1,142 @@
+---
+import { Picture } from 'astro:assets';
+import { team } from '@data/team';
+---
+
+<section id="equipo" aria-labelledby="team-title" class="relative overflow-hidden py-16 md:py-24">
+  <img
+    src="/og/rayo_izq.svg"
+    alt=""
+    aria-hidden="true"
+    width="640"
+    height="480"
+    loading="lazy"
+    decoding="async"
+    class="rayo rayo-left reveal pointer-events-none absolute -top-4 -left-16 z-0 h-auto w-72 select-none sm:-left-20 sm:w-96 md:-top-6 md:-left-24 md:w-136 lg:-left-28 lg:w-160"
+  />
+  <img
+    src="/og/rayo_der.svg"
+    alt=""
+    aria-hidden="true"
+    width="640"
+    height="480"
+    loading="lazy"
+    decoding="async"
+    class="rayo rayo-right reveal pointer-events-none absolute -top-4 -right-16 z-0 h-auto w-72 select-none sm:-right-20 sm:w-96 md:-top-6 md:-right-24 md:w-136 lg:-right-28 lg:w-160"
+  />
+
+  <div class="container-page relative z-10">
+    <div class="flex justify-center">
+      <h2
+        id="team-title"
+        class="reveal relative inline-block text-center font-display text-3xl font-extrabold tracking-tight text-ink md:text-5xl"
+      >
+        Nuestro equipo
+        <span
+          aria-hidden="true"
+          class="absolute -bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-accent-pink md:-bottom-3 md:w-32"
+        ></span>
+      </h2>
+    </div>
+
+    <ul class="mt-14 flex flex-wrap justify-center gap-x-6 gap-y-12 md:mt-20 md:gap-x-10 md:gap-y-14">
+      {team.map((member, idx) => (
+        <li
+          class="reveal group flex w-[calc(50%-12px)] max-w-55 flex-col items-center text-center sm:w-44 md:w-48 lg:w-52"
+          data-delay={String((idx % 4) + 1)}
+        >
+          <div class="relative">
+            <span
+              class:list={[
+                'absolute -inset-1.5 rounded-full bg-linear-to-br opacity-80 blur-[3px] transition-all duration-500 ease-smooth group-hover:opacity-100 group-hover:blur-[5px]',
+              ]}
+              aria-hidden="true"
+            />
+            <div class="relative h-28 w-28 overflow-hidden rounded-full bg-white shadow-[0_18px_40px_-20px_rgba(26,21,48,0.45)] ring-4 ring-white transition-transform duration-500 ease-smooth group-hover:-translate-y-1 md:h-36 md:w-36">
+              <Picture
+                src={member.image}
+                alt={`${member.name} — ${member.role}`}
+                widths={[160, 220, 320]}
+                sizes="(min-width: 768px) 144px, 112px"
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                quality={82}
+                loading="lazy"
+                decoding="async"
+                pictureAttributes={{ class: 'block h-full w-full' }}
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm font-semibold leading-tight text-ink md:text-base">
+            {member.name}
+          </p>
+          <p class="mt-1 text-xs leading-snug text-ink-soft md:text-sm">{member.role}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rayo {
+    opacity: 0;
+    transform-origin: center;
+    transition: none;
+    will-change: transform, opacity;
+  }
+
+  .rayo.is-visible {
+    animation:
+      rayo-enter-left 900ms var(--ease-smooth) forwards,
+      rayo-float-left 7.5s ease-in-out 900ms infinite;
+  }
+
+  .rayo.rayo-right.is-visible {
+    animation-name: rayo-enter-right, rayo-float-right;
+    animation-duration: 900ms, 8.5s;
+  }
+
+  @keyframes rayo-enter-left {
+    from {
+      opacity: 0;
+      transform: translate3d(-48px, -32px, 0) rotate(-10deg) scale(0.88);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    }
+  }
+
+  @keyframes rayo-enter-right {
+    from {
+      opacity: 0;
+      transform: translate3d(48px, -32px, 0) rotate(10deg) scale(0.88);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    }
+  }
+
+  @keyframes rayo-float-left {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0) rotate(-1.5deg);
+    }
+  }
+
+  @keyframes rayo-float-right {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0) rotate(1.5deg);
+    }
+  }
+</style>

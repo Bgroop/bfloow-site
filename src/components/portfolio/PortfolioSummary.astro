@@ -1,0 +1,262 @@
+---
+import type { PortfolioItem } from '@data/portfolio';
+
+interface Props {
+  item: PortfolioItem;
+}
+
+const { item } = Astro.props;
+const dateLabel = new Date(item.publishedDate).toLocaleDateString('es-CL', {
+  year: 'numeric',
+  month: 'long',
+});
+---
+
+<section class="summary" aria-label="Resumen del proyecto">
+  <div aria-hidden="true" class="bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="container-page relative">
+    <div class="reveal head">
+      <p class="eyebrow">Resumen</p>
+      <p class="lead">{item.description}</p>
+    </div>
+
+    <div class="reveal client-card" data-delay="1">
+      <div class="client-head">
+        <div>
+          <p class="eyebrow small">Cliente</p>
+          <p class="client-name">{item.client.name}</p>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div>
+          <dt>Categoría</dt>
+          <dd>{item.category}</dd>
+        </div>
+
+        <div>
+          <dt>Lanzamiento</dt>
+          <dd>{dateLabel}</dd>
+        </div>
+
+        <div class="meta-services">
+          <dt>Servicios</dt>
+          <dd>
+            <ul>
+              {item.services.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .summary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-brand-500), var(--color-brand-700));
+    color: white;
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .summary {
+      padding-block: 6rem;
+    }
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+  }
+
+  .blob-1 {
+    width: 22rem;
+    height: 22rem;
+    background: rgba(255, 255, 255, 0.12);
+    top: -4rem;
+    left: -4rem;
+  }
+
+  .blob-2 {
+    width: 24rem;
+    height: 24rem;
+    background: rgba(233, 56, 155, 0.28);
+    bottom: -6rem;
+    right: -6rem;
+  }
+
+  .relative {
+    position: relative;
+  }
+
+  .head {
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    opacity: 0.78;
+    margin: 0 0 1rem;
+  }
+
+  .eyebrow.small {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.25rem;
+  }
+
+  .lead {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .client-card {
+    margin-top: 3rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .client-card {
+      margin-top: 4rem;
+      padding: 2rem 2.5rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+  }
+
+  .client-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  @media (min-width: 768px) {
+    .client-head {
+      padding-bottom: 0;
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      padding-right: 2rem;
+    }
+  }
+
+  .client-logo {
+    height: 2.25rem;
+    width: auto;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+  }
+
+  @media (min-width: 768px) {
+    .client-logo {
+      height: 2.75rem;
+    }
+  }
+
+  .client-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 768px) {
+    .client-name {
+      font-size: 1.25rem;
+    }
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .meta {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+    }
+  }
+
+  .meta dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.72;
+    margin-bottom: 0.35rem;
+  }
+
+  .meta dd {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0;
+    text-transform: capitalize;
+  }
+
+  .meta-services {
+    grid-column: 1 / -1;
+  }
+
+  .meta-services ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .meta-services li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 250ms var(--ease-smooth);
+  }
+
+  .meta-services li:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+</style>

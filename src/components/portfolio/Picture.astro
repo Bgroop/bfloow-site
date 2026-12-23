@@ -1,0 +1,135 @@
+---
+import { Picture as AstroPicture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  src?: ImageMetadata | string;
+  alt: string;
+  label?: string;
+  aspect?: string;
+  variant?: 'image' | 'video';
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'auto' | 'low';
+  sizes?: string;
+  fit?: 'cover' | 'contain';
+  videoSrc?: string;
+  still?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  label,
+  aspect = '4 / 3',
+  variant = 'image',
+  videoSrc,
+  still = false,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  sizes = '(min-width: 1024px) 800px, 100vw',
+  fit = 'cover',
+  class: className = '',
+} = Astro.props;
+
+const isMetadata = typeof src === 'object' && src !== null && 'src' in src;
+const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+---
+
+{src ? (
+  <div class:list={['pic', className]} style={`aspect-ratio:${aspect}`}>
+    {isMetadata ? (
+      <AstroPicture
+        src={src as ImageMetadata}
+        alt={alt}
+        widths={[480, 640, 800, 1100, 1400, 1800]}
+        sizes={sizes}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        quality={78}
+        loading={loading}
+        decoding="async"
+        fetchpriority={fetchpriority}
+        pictureAttributes={{ class: 'block h-full w-full' }}
+        class:list={['h-full w-full', fitClass]}
+      />
+    ) : (
+      <img
+        src={src as string}
+        alt={alt}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding="async"
+        class:list={['h-full w-full', fitClass]}
+      />
+    )}
+    {videoSrc && (
+      <button
+        type="button"
+        class:list={['pic-play', still && 'is-bare']}
+        data-video={videoSrc}
+        aria-label={`Reproducir video: ${alt}`}
+      >
+        {!still && (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        )}
+      </button>
+    )}
+  </div>
+) : (
+  <Placeholder label={label ?? alt} alt={alt} aspect={aspect} variant={variant} class={className} />
+)}
+
+<style>
+  .pic {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .pic-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .pic-play:hover,
+  .pic-play:focus-visible {
+    background: rgba(0, 0, 0, 0.32);
+  }
+
+  .pic-play svg {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+    transition: transform 0.2s ease;
+  }
+
+  .pic-play:hover svg {
+    transform: scale(1.08);
+  }
+
+  .pic-play.is-bare {
+    background: transparent;
+  }
+
+  .pic-play.is-bare:hover,
+  .pic-play.is-bare:focus-visible {
+    background: rgba(0, 0, 0, 0.18);
+  }
+</style>

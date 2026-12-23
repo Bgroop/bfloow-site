@@ -1,0 +1,38 @@
+---
+import PortfolioLayout from '@layouts/PortfolioLayout.astro';
+import PortfolioHero from '@components/portfolio/PortfolioHero.astro';
+import PortfolioSummary from '@components/portfolio/PortfolioSummary.astro';
+import BlockRenderer from '@components/portfolio/BlockRenderer.astro';
+import PortfolioCTA from '@components/portfolio/PortfolioCTA.astro';
+import PortfolioNav from '@components/portfolio/PortfolioNav.astro';
+import { portfolioItems, type PortfolioItem } from '@data/portfolio';
+
+export function getStaticPaths() {
+  return portfolioItems.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: PortfolioItem;
+}
+
+const { item } = Astro.props;
+---
+
+<PortfolioLayout item={item}>
+  <article>
+    <PortfolioHero item={item} />
+    <PortfolioSummary item={item} />
+    <BlockRenderer blocks={item.blocks} />
+    <PortfolioNav currentSlug={item.slug} />
+    <PortfolioCTA projectName={item.title} />
+  </article>
+</PortfolioLayout>
+
+<style>
+  article {
+    padding-block-end: 1rem;
+  }
+</style>

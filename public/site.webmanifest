@@ -1,0 +1,16 @@
+{
+  "name": "BFLOOW — Agencia de Marketing en Salud",
+  "short_name": "BFLOOW",
+  "description": "Agencia de marketing experta en salud que integra analítica, estrategia y creatividad.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c4df2",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["business", "marketing", "health"],
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ]
+}

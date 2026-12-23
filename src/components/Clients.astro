@@ -1,0 +1,131 @@
+---
+import { clients, partners } from '@data/clients';
+---
+
+<section
+  id="clientes"
+  aria-labelledby="clients-title"
+  class="relative overflow-hidden bg-brand-500 py-16 text-white md:py-24"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="absolute -left-20 top-10 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-accent-pink/30 blur-3xl"></div>
+  </div>
+
+  <div class="container-page relative">
+    <h2
+      id="clients-title"
+      class="reveal text-center font-display text-3xl font-extrabold tracking-tight md:text-5xl"
+    >
+      Ellos hicieron <span class="mark-fluir text-white!">fluir</span> su marca
+    </h2>
+
+    <ul
+      class="reveal mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-10 md:mt-16 md:gap-x-12 md:gap-y-12"
+      data-delay="1"
+      aria-label="Clientes que confían en nosotros"
+    >
+      {clients.map((client) => (
+        <li class="client-cell flex w-36 h-14 flex-none items-center justify-center transition-transform duration-350 ease-smooth sm:w-40 sm:h-16 md:w-44 md:h-18 lg:w-48 lg:h-19">
+          {client.logo ? (
+            <img
+              src={client.logo}
+              alt={`${client.name} — cliente de BFLOOW`}
+              title={client.name}
+              width="192"
+              height="76"
+              loading="lazy"
+              decoding="async"
+              class="client-logo"
+              style={client.scale ? `--logo-scale:${client.scale}` : undefined}
+            />
+          ) : (
+            <span class="client-text">{client.name}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="reveal mt-16 border-t border-white/10 pt-10 md:mt-20 md:pt-12" data-delay="2">
+      <p class="text-center text-sm font-semibold uppercase tracking-[0.2em] opacity-80">
+        Partners
+      </p>
+      <ul
+        class="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-6 md:mt-8 md:gap-x-14"
+        aria-label="Partners"
+      >
+        {partners.map((p) => (
+          <li class="partner-cell flex w-26 h-7 flex-none items-center justify-center transition-transform duration-350 ease-smooth sm:w-32 sm:h-9 md:w-36 md:h-11">
+            {p.logo ? (
+              <img
+                src={p.logo}
+                alt={`${p.name} — partner de BFLOOW`}
+                title={p.name}
+                width="160"
+                height="44"
+                loading="lazy"
+                decoding="async"
+                class="partner-logo max-w-sm"
+                style={p.scale ? `--logo-scale:${p.scale}` : undefined}
+              />
+            ) : (
+              <span class="font-display text-xl font-bold tracking-tight opacity-95 md:text-2xl">
+                {p.name}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .client-logo {
+    --logo-scale: 1;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    opacity: 0.9;
+    transform: scale(var(--logo-scale));
+    transform-origin: center;
+    transition:
+      opacity 350ms var(--ease-smooth),
+      transform 350ms var(--ease-smooth);
+  }
+
+  .client-cell:hover .client-logo {
+    opacity: 1;
+    transform: scale(calc(var(--logo-scale) * 1.06));
+  }
+
+  .client-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: white;
+    white-space: nowrap;
+    font-size: 1.125rem;
+    opacity: 0.9;
+  }
+
+  .partner-logo {
+    --logo-scale: 1;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    opacity: 0.85;
+    transform: scale(var(--logo-scale));
+    transform-origin: center;
+    transition:
+      opacity 350ms var(--ease-smooth),
+      transform 350ms var(--ease-smooth);
+  }
+
+  .partner-cell:hover .partner-logo {
+    opacity: 1;
+    transform: scale(calc(var(--logo-scale) * 1.06));
+  }
+</style>

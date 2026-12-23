@@ -1,0 +1,376 @@
+---
+import type { PortfolioBlock } from '@data/portfolio';
+import Picture from './Picture.astro';
+import MosaicGallery from './MosaicGallery.astro';
+
+interface Props {
+  blocks: PortfolioBlock[];
+}
+
+const { blocks } = Astro.props;
+
+const aspectMap: Record<string, string> = {
+  square: '1 / 1',
+  video: '16 / 9',
+  portrait: '3 / 4',
+  tall: '9 / 16',
+  wide: '21 / 9',
+  landscape: '5 / 4',
+};
+
+const widthMap: Record<string, string> = {
+  narrow: 'max-w-3xl',
+  normal: 'max-w-5xl',
+  large: 'max-w-6xl',
+  full: 'max-w-none',
+};
+---
+
+<div class="flow blocks-wrap">
+  {blocks.map((block) => {
+    if (block.kind === 'text') {
+      const align = block.align ?? 'left';
+      return (
+        <section
+          class:list={['reveal text-block container-page', align === 'center' && 'is-center']}
+        >
+          {block.eyebrow && <p class="eyebrow">{block.eyebrow}</p>}
+          {block.title && <h2>{block.title}</h2>}
+          <p>{block.body}</p>
+        </section>
+      );
+    }
+
+    if (block.kind === 'image') {
+      const aspect = aspectMap[block.aspect ?? 'video'];
+      const width = widthMap[block.width ?? 'normal'];
+      if (block.background === 'gradient') {
+        return (
+          <section class="reveal mockups mockups-gradient" aria-label="Imagen del proyecto">
+            <figure class:list={['image-block container-page', width]}>
+              <Picture
+                src={block.image.src}
+                alt={block.image.alt}
+                label={block.image.placeholderLabel}
+                videoSrc={block.image.videoSrc}
+                still={block.image.still}
+                aspect={aspect}
+                fit={block.fit}
+              />
+              {block.caption && <figcaption>{block.caption}</figcaption>}
+            </figure>
+          </section>
+        );
+      }
+      return (
+        <figure class:list={['reveal image-block container-page', width]}>
+          <Picture
+            src={block.image.src}
+            alt={block.image.alt}
+            label={block.image.placeholderLabel}
+            videoSrc={block.image.videoSrc}
+            still={block.image.still}
+            aspect={aspect}
+            fit={block.fit}
+          />
+          {block.caption && <figcaption>{block.caption}</figcaption>}
+        </figure>
+      );
+    }
+
+    if (block.kind === 'gallery') {
+      const aspect = aspectMap[block.aspect ?? 'square'];
+      const cols = `gallery-cols-${block.columns}`;
+      const width = block.width ? widthMap[block.width] : '';
+      return (
+        <section
+          class:list={['reveal container-page gallery', cols, width]}
+          aria-label="Galería del proyecto"
+        >
+          {block.items.map((it) => (
+            <Picture
+              src={it.src}
+              alt={it.alt}
+              label={it.placeholderLabel}
+              videoSrc={it.videoSrc}
+              still={it.still}
+              aspect={aspect}
+              fit={block.fit}
+            />
+          ))}
+        </section>
+      );
+    }
+
+    if (block.kind === 'videos') {
+      const width = block.width ? widthMap[block.width] : '';
+      const hasSizes = block.items.some((it) => it.size);
+
+      if (hasSizes) {
+        const spanItems = block.items.map((it) => ({
+          src: it.src,
+          alt: it.alt,
+          placeholderLabel: it.placeholderLabel,
+          videoSrc: it.videoSrc,
+          still: it.still,
+          size: it.size,
+          aspectCss: aspectMap[it.aspect ?? block.aspect ?? 'video'],
+        }));
+        const variant = block.items.every((it) => it.still) ? 'image' : 'video';
+        return (
+          <MosaicGallery
+            items={spanItems}
+            variant={variant}
+            fit={block.fit}
+            equalHeight={true}
+            widthClass={width}
+          />
+        );
+      }
+
+      const cols = `gallery-cols-${block.columns ?? 2}`;
+      return (
+        <section
+          class:list={['reveal container-page gallery', cols, width]}
+          aria-label="Cápsulas audiovisuales"
+        >
+          {block.items.map((it) => (
+            <Picture
+              src={it.src}
+              alt={it.alt}
+              label={it.placeholderLabel}
+              videoSrc={it.videoSrc}
+              still={it.still}
+              aspect={aspectMap[it.aspect ?? block.aspect ?? 'video']}
+              fit={block.fit}
+              variant="video"
+            />
+          ))}
+        </section>
+      );
+    }
+
+    if (block.kind === 'mockups') {
+      const aspect = aspectMap[block.aspect ?? 'tall'];
+      const cols = `gallery-cols-${block.columns}`;
+      const bg = block.background === 'gradient' ? 'mockups-gradient' : '';
+      return (
+        <section class:list={['reveal mockups', bg]} aria-label="Mockups del proyecto">
+          <div class:list={['container-page gallery', cols]}>
+            {block.items.map((it) => (
+              <Picture
+                src={it.src}
+                alt={it.alt}
+                label={it.placeholderLabel}
+                videoSrc={it.videoSrc}
+                still={it.still}
+                aspect={aspect}
+                fit={block.fit}
+              />
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    if (block.kind === 'quote') {
+      return (
+        <section class="reveal container-page quote-block">
+          <blockquote>
+            <p>“{block.text}”</p>
+            {(block.author || block.role) && (
+              <footer>
+                {block.author && <cite>{block.author}</cite>}
+                {block.role && <span>{block.role}</span>}
+              </footer>
+            )}
+          </blockquote>
+        </section>
+      );
+    }
+
+    if (block.kind === 'section') {
+      return (
+        <section class="reveal section-divider" aria-label={block.label}>
+          <span class="section-pill">{block.label}</span>
+        </section>
+      );
+    }
+
+    if (block.kind === 'mosaic') {
+      const width = block.width ? widthMap[block.width] : '';
+      return <MosaicGallery items={block.items} widthClass={width} />;
+    }
+
+    return null;
+  })}
+</div>
+
+<style>
+  .blocks-wrap {
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .blocks-wrap {
+      padding-block: 5rem;
+    }
+  }
+
+  .flow > * + * {
+    margin-top: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .flow > * + * {
+      margin-top: 4rem;
+    }
+  }
+
+  .text-block {
+    max-width: 48rem;
+  }
+
+  .text-block.is-center {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .text-block .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-brand-600);
+    margin-bottom: 0.75rem;
+  }
+
+  .text-block h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin-bottom: 1rem;
+    color: var(--color-ink);
+  }
+
+  .text-block p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  .image-block {
+    margin-inline: auto;
+  }
+
+  .image-block figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+
+  .gallery {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .gallery {
+      gap: 1.5rem;
+    }
+  }
+
+  .gallery-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-cols-3,
+  .gallery-cols-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .gallery-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .mockups {
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .mockups {
+      padding-block: 5rem;
+    }
+  }
+
+  .mockups-gradient {
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgba(124, 77, 242, 0.12), transparent 60%),
+      var(--color-surface-muted);
+  }
+
+  .quote-block {
+    max-width: 48rem;
+  }
+
+  .quote-block blockquote {
+    margin: 0;
+    padding: 2rem 0;
+    border-block: 1px solid rgba(26, 21, 48, 0.1);
+    text-align: center;
+  }
+
+  .quote-block p {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+    line-height: 1.35;
+    color: var(--color-ink);
+    margin: 0 0 1.25rem;
+    text-wrap: balance;
+  }
+
+  .quote-block footer {
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+
+  .quote-block cite {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-right: 0.5rem;
+  }
+
+  .section-divider {
+    display: flex;
+    margin: 4rem 0;
+    justify-content: center;
+  }
+
+  .section-pill {
+    display: inline-block;
+    padding: 0.7rem 2.25rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-900));
+    color: white;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 28px -16px rgba(26, 21, 48, 0.5);
+  }
+</style>

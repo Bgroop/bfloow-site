@@ -1,0 +1,84 @@
+<dialog id="video-lightbox" aria-label="Reproductor de video">
+  <button type="button" class="vl-close" aria-label="Cerrar video">
+    &times;
+  </button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('video-lightbox') as HTMLDialogElement | null;
+  const vid = dlg?.querySelector('video');
+  if (dlg && vid) {
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-video]');
+      if (!trigger) return;
+      vid.src = trigger.dataset.video!;
+      dlg.showModal();
+      vid.play().catch(() => {});
+    });
+
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+    dlg.querySelector('.vl-close')?.addEventListener('click', () => dlg.close());
+
+    dlg.addEventListener('close', () => {
+      vid.pause();
+      vid.removeAttribute('src');
+      vid.load();
+    });
+  }
+</script>
+
+<style>
+  #video-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  #video-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #video-lightbox::backdrop {
+    background: rgba(10, 8, 20, 0.88);
+    backdrop-filter: blur(4px);
+  }
+
+  #video-lightbox video {
+    display: block;
+    max-width: 94vw;
+    max-height: 88vh;
+    border-radius: 1rem;
+    background: #000;
+  }
+
+  .vl-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .vl-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+</style>

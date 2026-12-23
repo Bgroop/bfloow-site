@@ -1,0 +1,133 @@
+---
+import { site } from '@data/site';
+
+interface Props {
+  projectName?: string;
+}
+
+const { projectName } = Astro.props;
+const homeContact = `/#contacto`;
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container-page">
+    <div class="reveal cta-card">
+      <p class="eyebrow">¿Tienes un proyecto en mente?</p>
+      <h2 id="cta-title">
+        Hagamos <span class="mark-fluir">fluir</span> tu marca
+      </h2>
+      <p class="lead">
+        {projectName
+          ? `Si te inspira lo que hicimos con ${projectName}, conversemos sobre el siguiente paso para tu marca.`
+          : `Cuéntanos sobre tu marca y diseñemos una estrategia con foco en resultados.`}
+      </p>
+      <a href={homeContact} class="btn">
+        Hablemos
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+      <p class="email">
+        o escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: 4rem;
+    background: var(--color-surface);
+  }
+
+  @media (min-width: 768px) {
+    .cta {
+      padding-block: 6rem;
+    }
+  }
+
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800));
+    color: white;
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .cta-card {
+      padding: 5rem 3rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  .cta-card h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 36rem;
+    margin: 0 auto 1.75rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    opacity: 0.92;
+    text-wrap: pretty;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    background: white;
+    color: var(--color-brand-700);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+    transition:
+      transform 300ms var(--ease-smooth),
+      box-shadow 300ms var(--ease-smooth);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.4);
+  }
+
+  .email {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+
+  .email a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

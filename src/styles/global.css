@@ -1,0 +1,250 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #f3eefe;
+  --color-brand-100: #e6dcfd;
+  --color-brand-200: #cab8fb;
+  --color-brand-300: #ae94f9;
+  --color-brand-400: #9270f7;
+  --color-brand-500: #7c4df2;
+  --color-brand-600: #6a3ce0;
+  --color-brand-700: #5b2dcc;
+  --color-brand-800: #4a23a8;
+  --color-brand-900: #361a7a;
+
+  --color-accent-pink: #e9389b;
+  --color-accent-cyan: #2bb6e6;
+  --color-accent-yellow: #f7c948;
+  --color-accent-mint: #6ec7b0;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f6f8;
+  --color-ink: #3c3c3b;
+  --color-ink-muted: #4a4665;
+  --color-ink-soft: #6c6788;
+
+  --font-sans:
+    'Satoshi', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Satoshi', system-ui, sans-serif;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-smooth) both;
+  --animate-fade-in: fade-in 0.7s var(--ease-smooth) both;
+  --animate-scale-in: scale-in 0.6s var(--ease-bounce) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-rev: float 8s ease-in-out infinite reverse;
+  --animate-float-soft: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-smooth) infinite;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+
+  80%,
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  ::selection {
+    background: var(--color-brand-500);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 1200px;
+
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal[data-delay='1'] {
+  transition-delay: 80ms;
+}
+
+.reveal[data-delay='2'] {
+  transition-delay: 160ms;
+}
+
+.reveal[data-delay='3'] {
+  transition-delay: 240ms;
+}
+
+.reveal[data-delay='4'] {
+  transition-delay: 320ms;
+}
+
+.reveal[data-delay='5'] {
+  transition-delay: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.mark-fluir {
+  position: relative;
+  display: inline-block;
+  color: var(--color-accent-pink);
+  font-style: italic;
+}
+
+.mark-fluir::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 0.18em;
+  background: var(--color-accent-pink);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease-smooth) 0.2s;
+}
+
+.is-visible .mark-fluir::after,
+.reveal.is-visible .mark-fluir::after {
+  transform: scaleX(1);
+}

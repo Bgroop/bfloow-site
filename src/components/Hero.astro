@@ -1,0 +1,118 @@
+---
+import { getImage } from 'astro:assets';
+import heroCover from '@assets/hero/hero_image_cover.webp';
+import asterisk from '@assets/hero/asterico_element.svg?raw';
+import arrows from '@assets/hero/arrow_element.svg?raw';
+
+const poster = await getImage({
+  src: heroCover,
+  format: 'webp',
+  width: 1600,
+  quality: 70,
+});
+
+const heroVideoDesktop = '/og/hero_home.mp4';
+const heroVideoDesktopAv1 = '/og/hero_home.av1.mp4';
+const heroVideoMobile = '/og/hero_home_mobile.mp4';
+const heroVideoMobileAv1 = '/og/hero_home_mobile.av1.mp4';
+---
+
+<link rel="preload" as="image" href={poster.src} fetchpriority="high" />
+
+<section
+  id="top"
+  aria-labelledby="hero-title"
+  class="relative isolate -mt-16 flex min-h-dvh w-full items-center overflow-x-clip bg-brand-900 md:-mt-20 md:bg-white"
+>
+  <h1 id="hero-title" class="sr-only">
+    BFLOOW — Agencia de Marketing experta en Salud
+  </h1>
+
+  <video
+    id="hero-video"
+    class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-[50%_40%] md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:h-auto md:w-auto md:max-h-[70%] md:max-w-[70%]"
+    poster={poster.src}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+    disablepictureinpicture
+    disableRemotePlayback
+    controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"
+    x-webkit-airplay="deny"
+    data-src-desktop={heroVideoDesktop}
+    data-src-desktop-av1={heroVideoDesktopAv1}
+    data-src-mobile={heroVideoMobile}
+    data-src-mobile-av1={heroVideoMobileAv1}
+  ></video>
+
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 right-0 z-0 h-32 w-32 translate-x-4 -translate-y-6 animate-float-rev sm:h-44 sm:w-44 md:translate-x-6 md:-translate-y-8 md:h-56 md:w-56 lg:h-72 lg:w-72 xl:h-80 xl:w-80"
+    set:html={arrows}
+  />
+
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-0 z-30 h-28 w-28 -translate-x-6 translate-y-1/3 animate-float-soft sm:h-40 sm:w-40 md:h-52 md:w-52 md:-translate-x-8 md:translate-y-2/5 lg:h-64 lg:w-64 xl:h-72 xl:w-72"
+    set:html={asterisk}
+  />
+</section>
+
+<style is:global>
+  @media (min-width: 768px) {
+    body.theme-home.theme-hero-dark #site-header:not(.is-scrolled) nav ul {
+      color: var(--color-ink-muted);
+    }
+    body.theme-home.theme-hero-dark #site-header:not(.is-scrolled) .nav-link:hover {
+      color: var(--color-brand-700);
+    }
+    body.theme-home.theme-hero-dark #site-header:not(.is-scrolled) .nav-link::after {
+      background-color: var(--color-brand-500);
+    }
+    body.theme-home.theme-hero-dark #site-header:not(.is-scrolled) .header-logo img {
+      filter: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const v = document.getElementById('hero-video');
+    if (!v) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
+    const av1Ok = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
+    const src = isMobile
+      ? av1Ok
+        ? v.dataset.srcMobileAv1
+        : v.dataset.srcMobile
+      : av1Ok
+        ? v.dataset.srcDesktopAv1
+        : v.dataset.srcDesktop;
+
+    const load = () => {
+      v.src = src;
+      v.load();
+      const p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    if (document.readyState === 'complete') {
+      ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(load);
+    } else {
+      window.addEventListener(
+        'load',
+        () => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(load),
+        { once: true },
+      );
+    }
+  })();
+</script>

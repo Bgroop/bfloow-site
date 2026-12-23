@@ -1,0 +1,158 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+let stepsSvg = readFileSync(resolve('./public/og/steps.svg'), 'utf-8');
+
+stepsSvg = stepsSvg.replace(/<\?xml[^?]*\?>\s*/g, '').replace(/<!DOCTYPE[^>]+>\s*/g, '');
+
+stepsSvg = stepsSvg.replace(/font-family:[^;"]+;?/g, '');
+
+stepsSvg = stepsSvg.replace('<svg ', '<svg class="lifecycle-svg" ');
+
+let staggerIdx = 0;
+stepsSvg = stepsSvg.replace(
+  /<g transform="matrix\(8\.333333,0,0,8\.333333,0,0\)"/g,
+  () =>
+    `<g class="lc-step" style="--i:${staggerIdx++}" transform="matrix(8.333333,0,0,8.333333,0,0)"`,
+);
+
+stepsSvg = stepsSvg.replace(
+  /(<path[^>]*style="[^"]*fill:rgb\(255,84,251\)[^"]*"[^/>]*)\/>/,
+  '$1 class="lc-center"/>',
+);
+---
+
+<section
+  aria-labelledby="lifecycle-title"
+  class="relative overflow-hidden bg-surface py-16 md:py-24"
+>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_50%,rgba(124,77,242,0.08),transparent_70%)]"
+  ></span>
+
+  <div class="container-page">
+    <h2
+      id="lifecycle-title"
+      class="reveal text-center font-display text-3xl font-extrabold tracking-tight text-ink md:text-5xl"
+    >
+      Pasos clave en el ciclo
+      <br class="hidden md:block" />
+      de vida del cliente
+    </h2>
+    <p class="reveal mt-4 text-center text-base text-ink-muted md:text-lg" data-delay="1">
+      Centrado en un diseño impulsado por datos:
+      <span class="font-semibold text-brand-700">
+        innovación · experimentación · incremental · mejora continua
+      </span>
+    </p>
+
+    <figure
+      class="lifecycle-figure reveal mx-auto mt-10 md:mt-14"
+      data-delay="2"
+      role="img"
+      aria-label="Ciclo de vida del cliente: Interesar, Atraer, Nutrir, Convertir; Aprender · Cambiar · Mejorar; Adoptar, Preferir, Recomendar, Defender. Reduce la fricción en la adquisición y entrega la mejor experiencia al cliente."
+    >
+      <span aria-hidden="true" class="lifecycle-halo"></span>
+      <div class="lifecycle-svg-wrap" set:html={stepsSvg} />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .lifecycle-figure {
+    position: relative;
+    max-width: 64rem;
+    isolation: isolate;
+    animation: lifecycle-float 9s ease-in-out infinite;
+  }
+
+  .lifecycle-halo {
+    position: absolute;
+    inset: -8% -4%;
+    z-index: 0;
+    background:
+      radial-gradient(45% 60% at 30% 50%, rgba(124, 77, 242, 0.28) 0%, transparent 60%),
+      radial-gradient(45% 60% at 70% 50%, rgba(233, 56, 155, 0.22) 0%, transparent 60%);
+    filter: blur(40px);
+    opacity: 0.9;
+  }
+
+  .lifecycle-svg-wrap {
+    position: relative;
+    z-index: 1;
+    transition: transform 700ms var(--ease-smooth);
+  }
+
+  .lifecycle-svg-wrap :global(svg.lifecycle-svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .lifecycle-svg-wrap :global(svg.lifecycle-svg text) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .lifecycle-svg-wrap :global(svg.lifecycle-svg .lc-step) {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-smooth);
+    transition-delay: calc(var(--i, 0) * 4ms);
+  }
+
+  .lifecycle-figure.is-visible .lifecycle-svg-wrap :global(svg.lifecycle-svg .lc-step) {
+    opacity: 1;
+  }
+
+  .lifecycle-svg-wrap :global(svg.lifecycle-svg .lc-center) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lc-center-pulse 3.2s var(--ease-smooth) infinite;
+  }
+
+  @keyframes lc-center-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: drop-shadow(0 0 0 rgba(255, 84, 251, 0));
+    }
+    50% {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 14px rgba(255, 84, 251, 0.55));
+    }
+  }
+
+  .lifecycle-figure:hover .lifecycle-svg-wrap {
+    transform: translateY(-4px);
+  }
+
+  @keyframes lifecycle-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lifecycle-figure {
+      animation: none;
+    }
+    .lifecycle-svg-wrap {
+      transition: none;
+    }
+    .lifecycle-svg-wrap :global(svg.lifecycle-svg .lc-step) {
+      opacity: 1;
+      transition: none;
+    }
+    .lifecycle-svg-wrap :global(svg.lifecycle-svg .lc-center) {
+      animation: none;
+    }
+  }
+</style>
