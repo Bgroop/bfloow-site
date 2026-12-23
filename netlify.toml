@@ -5,6 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  VIPS_CONCURRENCY = "1"
+  UV_THREADPOOL_SIZE = "2"
 
 [[headers]]
   for = "/*"
