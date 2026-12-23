@@ -9,4 +9,3 @@ node_modules/
 !.vscode/extensions.json
 .idea/
 *.log
-public/og/_originals/
